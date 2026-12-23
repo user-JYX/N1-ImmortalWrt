@@ -4,7 +4,6 @@
 
 ## 固件内容
 
-- ImmortalWrt 25.12.1，`armsr/armv8/generic`
 - ImmortalWrt 25.12.1，ARMv8 generic rootfs，再由 ophub 封装为 Phicomm N1 / S905D 镜像
 - LuCI、简体中文与 Argon 主题
 - 有线网络、SSH、基础防火墙/DNS，以及 N1 启动与 eMMC 安装所需工具
@@ -31,7 +30,7 @@ ImmortalWrt、ophub 打包器 commit、Linux 内核版本、默认 IP 和分区�
 
 工作流只有 `workflow_dispatch` 手动入口；不响应 push、PR 或定时事件。它只构建一台 N1 和一个内核，并设置并发互斥与 330 分钟超时，以遵守 GitHub Actions 的合理使用要求。
 
-编译和 N1 打包是两个独立 job。成功编译的标准 `generic-rootfs.tar.gz`、配置、清单和日志会作为工作流 Artifact 保留 7 天。如果只有后面的打包或发布 job 失败，请在该次运行中选择 **Re-run failed jobs**；GitHub 会复用已经保存的 rootfs，不会再次执行耗时的 ARM64 编译。只有发起一次全新的 workflow run 才会从头编译。
+编译和 N1 打包是两个独立 job。成功编译的标准 `generic-rootfs.tar.gz`、配置、清单和日志会作为工作流 Artifact 保留 1 天。如果只有后面的打包或发布 job 失败，请在该次运行中选择 **Re-run failed jobs**；GitHub 会复用已经保存的 rootfs，不会再次执行耗时的 ARM64 编译。只有发起一次全新的 workflow run 才会从头编译。
 
 ### 本地 Docker 构建
 
@@ -152,6 +151,6 @@ sudo apt-get install -y <package-name>
 
 ## 安全与来源
 
-构建仅使用 ImmortalWrt、Openwrt-Passwall 和 ophub 的公开源码，并锁定到 [`versions.env`](versions.env) 与 [`config/feeds.conf.default`](config/feeds.conf.default) 中的 commit。GitHub Actions 和 ophub Action 同样固定 SHA，不追踪 `main`。
+构建仅使用 ImmortalWrt 与 ophub 的公开源码，并锁定到 [`versions.env`](versions.env) 与 [`config/feeds.conf.default`](config/feeds.conf.default) 中的 commit。GitHub Actions 和 ophub Action 同样固定 SHA，不追踪 `main`。
 
 更新任何版本时，应在独立提交中同步更新版本锁、feeds、配置验证和 README，然后重新进行完整 U 盘验收。
