@@ -142,6 +142,8 @@ jobs:
           for package in \
             luci luci-ssl luci-i18n-base-zh-cn luci-theme-argon \
             ca-bundle curl kmod-tun kmod-nft-tproxy \
+            kmod-sched-core kmod-sched-bpf kmod-veth kmod-nft-core \
+            kmod-nft-queue kmod-nfnetlink-queue kmod-nf-conntrack \
             bash btrfs-progs dosfstools e2fsprogs fdisk uuidgen; do
             grep -Eq "^${package}[[:space:]-]" "${manifest}" || {
               echo "Package missing from manifest: ${package}" >&2
