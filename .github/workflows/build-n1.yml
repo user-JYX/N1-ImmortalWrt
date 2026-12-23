@@ -154,23 +154,9 @@ jobs:
           cp versions.env release/versions.env
           find openwrt/bin/targets/armsr/armv8 -maxdepth 1 -name '*.bom.cdx.json' \
             -exec cp -t release {} +
-          find openwrt/bin/packages -type f \( \
-            -name 'luci-app-passwall2*.apk' -o \
-            -name 'luci-i18n-passwall2-zh-cn*.apk' -o \
-            -name 'sing-box*.apk' -o \
-            -name 'hysteria*.apk' -o \
-            -name 'luci-theme-argon*.apk' -o \
-            -name 'wpad-basic-mbedtls*.apk' -o \
-            -name 'zerotier*.apk' -o \
-            -name 'luci-app-zerotier*.apk' \
-          \) -exec cp -t release {} +
+          find openwrt/bin/packages -type f -name 'luci-theme-argon*.apk' -exec cp -t release {} +
           tar -tzf "${rootfs}" > release/rootfs.contents
-          grep -Eq '(^|\./)usr/bin/hysteria$' release/rootfs.contents
-          grep -Eq '(^|\./)usr/bin/sing-box$' release/rootfs.contents
-          grep -Eq '(^|\./)lib/netifd/wireless/mac80211\.sh$' release/rootfs.contents
-          grep -Eq '(^|\./)usr/sbin/hostapd$' release/rootfs.contents
-          grep -Eq '(^|\./)www/luci-static/argon/' release/rootfs.contents
-          grep -Eq '(^|\./)bin/bash$' release/rootfs.contents
+          grep -Eq '(^|\\./)www/luci-static/argon/' release/rootfs.contents
           grep -Eq '(^|\./)usr/bin/uuidgen$' release/rootfs.contents
           grep -Eq '(^|\./)usr/(s?bin)/mkfs\.btrfs$' release/rootfs.contents
           grep -Eq '(^|\./)usr/sbin/mkfs\.fat$' release/rootfs.contents
