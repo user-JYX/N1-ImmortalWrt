@@ -15,6 +15,13 @@ required=(
   CONFIG_PACKAGE_curl
   CONFIG_PACKAGE_kmod-tun
   CONFIG_PACKAGE_kmod-nft-tproxy
+  CONFIG_PACKAGE_kmod-sched-core
+  CONFIG_PACKAGE_kmod-sched-bpf
+  CONFIG_PACKAGE_kmod-veth
+  CONFIG_PACKAGE_kmod-nft-core
+  CONFIG_PACKAGE_kmod-nft-queue
+  CONFIG_PACKAGE_kmod-nfnetlink-queue
+  CONFIG_PACKAGE_kmod-nf-conntrack
   CONFIG_PACKAGE_bash
   CONFIG_PACKAGE_btrfs-progs
   CONFIG_PACKAGE_dosfstools
