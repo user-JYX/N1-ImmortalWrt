@@ -5,20 +5,17 @@
 ## 固件内容
 
 - ImmortalWrt 25.12.1，`armsr/armv8/generic`
-- LuCI、简体中文与默认 Argon 主题
-- PassWall 2 与简体中文
-- Xray、sing-box 与 Hysteria 2 原生客户端
-- PassWall 2 节点覆盖 SOCKS/HTTP、Shadowsocks、VMess、VLESS、Trojan、VLESS+REALITY、Hysteria 2、TUIC、AnyTLS、ShadowTLS、SSH 与 WireGuard
-- 斐讯 N1 BCM43455 SDIO Wi-Fi 的驱动选择、无线脚本、`iw`/`iwinfo`、监管数据库以及 WPA2/WPA3 用户层
-- ZeroTier 与 LuCI 页面（默认关闭、未配置网络）
-- ttyd、htop、nano、tcpdump、iperf3、SFTP 与常用存储工具
-- ophub Phicomm N1 / S905D 启动层与稳定内核
+- ImmortalWrt 25.12.1，ARMv8 generic rootfs，再由 ophub 封装为 Phicomm N1 / S905D 镜像
+- LuCI、简体中文与 Argon 主题
+- 有线网络、SSH、基础防火墙/DNS，以及 N1 启动与 eMMC 安装所需工具
+- Linux 6.12.123（供后续安装要求较新内核的 Honk）
+- 不预装 Wi-Fi、PPP/PPPoE、DDNS、UPnP、代理套件、Docker、Samba 或 Transmission
 
-HomeProxy、Nikki、AdGuard Home 和旧版 PassWall 均未加入，避免代理、DNS及防火墙管理冲突。SSR、Simple-Obfs、独立 Shadowsocks-Rust 与独立 NaiveProxy 也未重复加入；当前 Xray 与 sing-box 已覆盖主要现代协议。
+Honk 与 luci-app-honk 不内置；预期由设备首次启动后按 daeuniverse 官方仓库说明添加 APK 软件源并安装。
 
 ## 固定版本
 
-所有源码 commit、内核版本、默认 IP 和分区大小都记录在 [`versions.env`](versions.env)。默认管理地址是 `192.168.10.1/24`；BOOTFS/ROOTFS 为 `256/2048 MiB`。
+ImmortalWrt、ophub 打包器 commit、Linux 内核版本、默认 IP 和分区大小都记录在 [`versions.env`](versions.env)。默认管理地址是 `192.168.10.1/24`；BOOTFS/ROOTFS 为 `256/2048 MiB`。
 
 该公开镜像不包含代理节点、订阅地址、ZeroTier Network ID、密码或其他私密配置。
 
@@ -28,7 +25,7 @@ HomeProxy、Nikki、AdGuard Home 和旧版 PassWall 均未加入，避免代理�
 
 1. 打开仓库的 **Actions** 页面。
 2. 选择 **Build Phicomm N1 ImmortalWrt**。
-3. 点击 **Run workflow**，确认从 `main` 分支运行。
+3. 点击 **Run workflow**，确认从 `minimal-honk-6.12` 分支运行。
 4. 等待单一构建任务完成；不要重复并行触发，也不要在失败时连续重跑。
 5. 从 **Releases** 下载 `.img.gz` 与 `SHA256SUMS`，在写盘前核对校验值。
 
@@ -150,7 +147,7 @@ sudo apt-get install -y <package-name>
 2. 第一次测试时，不要把 N1 接入现有局域网；镜像默认启用 DHCP。
 3. 将电脑与 N1 单独连接，把电脑设置为 `192.168.10.x/24`，或使用 N1 分配的地址。
 4. 打开 `http://192.168.10.1`，首次登录后立即设置 root 密码。
-5. 验证有线网卡、BCM43455 无线、LuCI、PassWall 2、Xray、sing-box、Hysteria 2、DNS、分流及重启持久性。
+5. 验证有线网卡、LuCI、SSH、DNS、防火墙及重启持久性；确认 `apk` 可用后，再按 daeuniverse 官方文档配置软件源并安装 Honk。
 6. U盘测试全部通过并完成旧系统备份前，不执行任何 eMMC 安装命令。
 
 ## 安全与来源
